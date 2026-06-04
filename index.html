@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Kinesiológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-50: #EAF3DE;
+      --green-100: #C0DD97;
+      --green-600: #3B6D11;
+      --green-700: #2E5A0C;
+      --green-800: #27500A;
+      --teal-50: #E1F5EE;
+      --teal-400: #1D9E75;
+      --teal-600: #0F6E56;
+      --amber-50: #FAEEDA;
+      --amber-600: #854F0B;
+      --red-50: #FCEBEB;
+      --red-600: #A32D2D;
+      --blue-50: #E6F1FB;
+      --blue-600: #185FA5;
+      --gray-50: #F7F6F3;
+      --gray-100: #EEECE8;
+      --gray-200: #D3D1C7;
+      --gray-400: #888780;
+      --gray-700: #444441;
+      --gray-900: #1C1C1A;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--gray-100);
+      padding: 0 2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    .logo-icon {
+      width: 36px; height: 36px;
+      background: var(--teal-400);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-icon i { font-size: 19px; color: #fff; }
+    .logo-text { font-size: 16px; font-weight: 600; color: var(--gray-900); }
+    .logo-sub { font-size: 12px; color: var(--gray-400); margin-left: 2px; }
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+    .fecha-chip {
+      font-size: 13px; color: var(--gray-400);
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      padding: 4px 12px; border-radius: 99px;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* LAYOUT */
+    .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: 4px;
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .tab {
+      flex: 1; padding: 9px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      border: none; background: none;
+      color: var(--gray-400);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .tab:hover { background: var(--gray-50); color: var(--gray-700); }
+    .tab.active { background: var(--teal-400); color: #fff; }
+    .tab i { font-size: 16px; }
+
+    /* PANEL */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* CARD */
+    .card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 14px; font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .card-title i { font-size: 15px; }
+
+    /* FORM */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 13px; font-weight: 500; color: var(--gray-700); }
+    .field input, .field select, .field textarea {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--gray-900);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--teal-400);
+      box-shadow: 0 0 0 3px rgba(29,158,117,0.12);
+    }
+    .field textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+    /* SECTION DIVIDER */
+    .section-sep {
+      margin: 1.25rem 0 1rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--gray-100);
+      font-size: 13px; font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* BUTTONS */
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1.25rem; }
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 500;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-200);
+      background: #fff;
+      color: var(--gray-700);
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--gray-50); border-color: var(--gray-400); }
+    .btn:active { transform: scale(0.98); }
+    .btn i { font-size: 16px; }
+    .btn-primary { background: var(--teal-400); border-color: var(--teal-400); color: #fff; }
+    .btn-primary:hover { background: var(--teal-600); border-color: var(--teal-600); }
+    .btn-ghost { border-color: transparent; }
+    .btn-ghost:hover { background: var(--gray-100); border-color: transparent; }
+    .btn-danger { color: var(--red-600); }
+    .btn-danger:hover { background: var(--red-50); border-color: var(--red-600); }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 1.25rem; }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label { font-size: 12px; font-weight: 500; color: var(--gray-400); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-val { font-size: 28px; font-weight: 600; line-height: 1; }
+    .stat-val.green { color: var(--green-600); }
+    .stat-val.amber { color: var(--amber-600); }
+
+    /* TURNO ROW */
+    .turno-list { display: flex; flex-direction: column; }
+    .turno-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .turno-row:last-child { border-bottom: none; }
+    .turno-time {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px; font-weight: 500;
+      color: var(--gray-700);
+      min-width: 52px;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      text-align: center;
+    }
+    .turno-body { flex: 1; min-width: 0; }
+    .turno-name { font-size: 14px; font-weight: 600; color: var(--gray-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .turno-meta { font-size: 12px; color: var(--gray-400); margin-top: 1px; }
+    .turno-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+    /* BADGE */
+    .badge {
+      font-size: 11px; font-weight: 600;
+      padding: 3px 9px; border-radius: 99px;
+      letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .badge-ok { background: var(--green-50); color: var(--green-600); }
+    .badge-pen { background: var(--amber-50); color: var(--amber-600); }
+    .badge-can { background: var(--red-50); color: var(--red-600); }
+
+    /* EMPTY */
+    .empty {
+      text-align: center; padding: 3rem 1rem;
+      color: var(--gray-400); font-size: 14px;
+    }
+    .empty i { font-size: 36px; display: block; margin-bottom: 10px; opacity: 0.5; }
+
+    /* RESULT BOX */
+    .result-box {
+      margin-top: 1rem; padding: 14px 16px;
+      background: var(--teal-50);
+      border: 1px solid #9FE1CB;
+      border-radius: var(--radius-md);
+    }
+    .result-box p { font-size: 12px; color: var(--teal-600); margin-bottom: 8px; font-weight: 500; }
+    .result-box a {
+      font-size: 14px; font-weight: 600; color: var(--teal-600);
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .result-box a:hover { text-decoration: underline; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      background: var(--gray-900); color: #fff;
+      font-size: 14px; font-weight: 500;
+      padding: 12px 20px; border-radius: var(--radius-md);
+      display: flex; align-items: center; gap: 8px;
+      box-shadow: var(--shadow-md);
+      opacity: 0; transition: opacity 0.2s;
+      pointer-events: none; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+    .toast.success i { color: #5DCAA5; }
+    .toast.error i { color: #F0997B; }
+
+    /* TIP */
+    .tip {
+      font-size: 12px; color: var(--gray-400);
+      background: var(--gray-50); border: 1px solid var(--gray-100);
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      margin-top: 1rem;
+      display: flex; gap: 8px; align-items: flex-start;
+      line-height: 1.5;
+    }
+    .tip i { font-size: 15px; margin-top: 1px; flex-shrink: 0; }
+
+    /* FILTRO BAR */
+    .filtro-bar {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;
+    }
+    .filtro-bar label { font-size: 13px; font-weight: 500; color: var(--gray-700); white-space: nowrap; }
+    .filtro-bar input {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; padding: 7px 12px;
+      border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+      outline: none; background: #fff; color: var(--gray-900);
+    }
+    .filtro-bar input:focus { border-color: var(--teal-400); box-shadow: 0 0 0 3px rgba(29,158,117,0.12); }
+
+    /* GUIDE STEPS */
+    .guide-step {
+      display: flex; gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .guide-step:last-child { border-bottom: none; }
+    .step-num {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--teal-400); color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+    }
+    .step-body { flex: 1; }
+    .step-title { font-size: 14px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; }
+    .step-desc { font-size: 13px; color: var(--gray-400); line-height: 1.5; }
+    .step-desc a { color: var(--teal-600); font-weight: 600; text-decoration: none; }
+    .step-desc a:hover { text-decoration: underline; }
+    .step-code {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; background: var(--gray-100);
+      padding: 2px 8px; border-radius: 4px;
+      color: var(--gray-700); display: inline-block; margin-top: 4px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .container { padding: 1rem 1rem 3rem; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .tabs { flex-direction: column; }
+      .topbar { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <i class="ti ti-circle-check"></i>
+  <span id="toast-msg">Guardado</span>
+</div>
+
+<header class="topbar">
+  <div class="logo-icon"><i class="ti ti-activity-heartbeat" aria-hidden="true"></i></div>
+  <div>
+    <div class="logo-text">Agenda Kinesiológica</div>
+    <div class="logo-sub">Gestión de turnos</div>
+  </div>
+  <div class="topbar-right">
+    <div class="fecha-chip">
+      <i class="ti ti-calendar" aria-hidden="true"></i>
+      <span id="fecha-hoy"></span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" onclick="switchTab('nuevo', this)" role="tab" aria-selected="true">
+      <i class="ti ti-plus" aria-hidden="true"></i> Nuevo turno
+    </button>
+    <button class="tab" onclick="switchTab('agenda', this)" role="tab">
+      <i class="ti ti-calendar" aria-hidden="true"></i> Agenda del día
+    </button>
+    <button class="tab" onclick="switchTab('recordatorio', this)" role="tab">
+      <i class="ti ti-mail" aria-hidden="true"></i> Recordatorio
+    </button>
+    <button class="tab" onclick="switchTab('guia', this)" role="tab">
+      <i class="ti ti-book" aria-hidden="true"></i> Guía Google Calendar
+    </button>
+  </div>
+
+  <!-- ===== NUEVO TURNO ===== -->
+  <div id="tab-nuevo" class="panel active">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-user" aria-hidden="true"></i> Datos del paciente</div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="pac-nombre">Nombre completo *</label>
+          <input type="text" id="pac-nombre" placeholder="Ej: Juan García">
+        </div>
+        <div class="field">
+          <label for="pac-tel">Teléfono</label>
+          <input type="tel" id="pac-tel" placeholder="Ej: 3794 123456">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="field">
+          <label for="pac-email">Email</label>
+          <input type="email" id="pac-email" placeholder="paciente@gmail.com">
+        </div>
+        <div class="field">
+          <label for="pac-os">Obra social</label>
+          <select id="pac-os">
+            <option value="Particular">Particular</option>
+            <option>PAMI</option>
+            <option>OSECAC</option>
+            <option>IOSCOR</option>
+            <option>Swiss Medical</option>
+            <option>OSDE</option>
+            <option>Medifé</option>
+            <option>Galeno</option>
+            <option>Sancor Salud</option>
+            <option>Otra</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-sep"><i class="ti ti-calendar-event" aria-hidden="true"></i> Datos del turno</div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="turno-fecha">Fecha *</label>
+          <input type="date" id="turno-fecha">
+        </div>
+        <div class="field">
+          <label for="turno-inicio">Hora inicio *</label>
+          <input type="time" id="turno-inicio" value="09:00">
+        </div>
+        <div class="field">
+          <label for="turno-dur">Duración</label>
+          <select id="turno-dur">
+            <option value="30">30 minutos</option>
+            <option value="45">45 minutos</option>
+            <option value="60" selected>1 hora</option>
+            <option value="90">1 hora 30 min</option>
+            <option value="120">2 horas</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="field">
+          <label for="turno-tipo">Tipo de sesión</label>
+          <select id="turno-tipo">
+            <option>Kinesiología general</option>
+            <option>Rehabilitación traumatológica</option>
+            <option>Kinesiología respiratoria</option>
+            <option>Elongación y movilidad</option>
+            <option>Electroterapia</option>
+            <option>Evaluación inicial</option>
+            <option>Control / seguimiento</option>
+            <option>Kinesiotaping</option>
+            <option>Hidroterapia</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="turno-nsesion">Número de sesión</label>
+          <input type="number" id="turno-nsesion" placeholder="Ej: 3" min="1" max="999">
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label for="turno-notas">Notas clínicas / indicaciones</label>
+        <textarea id="turno-notas" placeholder="Ej: Lumbalgia crónica. Continuar con ejercicios de estabilización. Mejoró amplitud de movimiento."></textarea>
+      </div>
+
+      <div class="tip">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        <span>Al hacer clic en <strong>"Abrir en Google Calendar"</strong>, se abrirá Calendar con todos los datos del turno ya cargados. Solo tenés que revisar y guardar el evento.</span>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="guardarTurno()">
+          <i class="ti ti-device-floppy" aria-hidden="true"></i> Guardar turno
+        </button>
+        <button class="btn" onclick="generarCalendarLink()">
+          <i class="ti ti-calendar-plus" aria-hidden="true"></i> Abrir en Google Calendar
+        </button>
+        <button class="btn btn-ghost" onclick="limpiarForm()">
+          <i class="ti ti-rotate" aria-hidden="true"></i> Limpiar
+        </button>
+      </div>
+
+      <div id="cal-link-container" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- ===== AGENDA ===== -->
+  <div id="tab-agenda" class="panel">
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Turnos del día</div>
+        <div class="stat-val" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Confirmados</div>
+        <div class="stat-val green" id="stat-conf">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pendientes</div>
+        <div class="stat-val amber" id="stat-pen">0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filtro-bar">
+        <label for="filtro-fecha"><i class="ti ti-filter" aria-hidden="true"></i> Fecha:</label>
+        <input type="date" id="filtro-fecha" onchange="renderAgenda()">
+        <button class="btn" onclick="irAHoy()" style="margin-left:auto;font-size:13px;padding:6px 14px;">
+          <i class="ti ti-arrow-back-up" aria-hidden="true"></i> Hoy
+        </button>
+      </div>
+      <div id="lista-turnos" class="turno-list">
+        <div class="empty">
+          <i class="ti ti-calendar-off" aria-hidden="true"></i>
+          No hay turnos para este día
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RECORDATORIO ===== -->
+  <div id="tab-recordatorio" class="panel">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-mail" aria-hidden="true"></i> Recordatorio de turno por email</div>
+      <p style="font-size:13px;color:var(--gray-400);margin-bottom:1rem;line-height:1.6">
+        Completá los datos para generar un email pre-redactado. Al hacer clic en el link, se abre tu cliente de correo (Gmail, Outlook, etc.) con el mensaje listo para enviar.
+      </p>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="rec-nombre">Nombre del paciente *</label>
+          <input type="text" id="rec-nombre" placeholder="Ej: María López">
+        </div>
+        <div class="field">
+          <label for="rec-email">Email del paciente *</label>
+          <input type="email" id="rec-email" placeholder="paciente@gmail.com">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="field">
+          <label for="rec-fecha">Fecha del turno *</label>
+          <input type="date" id="rec-fecha">
+        </div>
+        <div class="field">
+          <label for="rec-hora">Hora del turno *</label>
+          <input type="time" id="rec-hora" value="09:00">
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="field">
+          <label for="rec-kine">Tu nombre / consultorio</label>
+          <input type="text" id="rec-kine" placeholder="Lic. Ana Pérez">
+        </div>
+        <div class="field">
+          <label for="rec-dir">Dirección del consultorio</label>
+          <input type="text" id="rec-dir" placeholder="Ej: Junín 456, Corrientes">
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="generarRecordatorio()">
+          <i class="ti ti-mail-forward" aria-hidden="true"></i> Generar email de recordatorio
+        </button>
+      </div>
+
+      <div id="rec-resultado" style="display:none;margin-top:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- ===== GUÍA ===== -->
+  <div id="tab-guia" class="panel">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-book" aria-hidden="true"></i> Cómo usar con Google Calendar</div>
+      <p style="font-size:13px;color:var(--gray-400);margin-bottom:1rem;line-height:1.6">
+        Seguí estos pasos para sincronizar tus turnos con Google Calendar usando tu cuenta de Gmail.
+      </p>
+
+      <div class="guide-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Creá o abrí tu cuenta de Gmail</div>
+          <div class="step-desc">
+            Ingresá a <a href="https://gmail.com" target="_blank">gmail.com</a> con tu cuenta. Si no tenés, creá una en <a href="https://accounts.google.com/signup" target="_blank">accounts.google.com/signup</a>. Esta misma cuenta se usa para Google Calendar automáticamente.
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Cargá el turno en esta app</div>
+          <div class="step-desc">
+            Completá el formulario de la pestaña <strong>"Nuevo turno"</strong> con los datos del paciente y el horario. Podés guardar el turno localmente y luego abrirlo en Calendar.
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Hacé clic en "Abrir en Google Calendar"</div>
+          <div class="step-desc">
+            Al presionar ese botón, se abre Google Calendar en una pestaña nueva con todos los datos del turno ya cargados: nombre del paciente, tipo de sesión, fecha, hora y duración. Solo tenés que hacer clic en <strong>Guardar</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Agregá invitados (opcional)</div>
+          <div class="step-desc">
+            En el evento de Google Calendar podés agregar el email del paciente en el campo <strong>"Agregar invitados"</strong>. El paciente recibirá automáticamente una invitación y un recordatorio por email.
+            <br><span class="step-code">Campo: Agregar invitados → email del paciente</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Activá recordatorios automáticos</div>
+          <div class="step-desc">
+            En Google Calendar, en el evento, podés configurar recordatorios automáticos para vos y para el paciente (24 hs antes, 1 hora antes, etc.). Ir a: <strong>Editar evento → Notificaciones</strong>.
+            <br><span class="step-code">Editar evento → Notificaciones → Agregar notificación</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">Creá un calendario exclusivo para kinesiología</div>
+          <div class="step-desc">
+            En Google Calendar, en el panel izquierdo, hacé clic en <strong>"Otros calendarios" → "+"</strong> y creá uno llamado "Pacientes Kinesiología". Así separás tus turnos de tus eventos personales.
+            <br><span class="step-code">Panel izquierdo → + → Crear calendario nuevo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip" style="margin-top:1rem">
+        <i class="ti ti-device-mobile" aria-hidden="true"></i>
+        <span>Instalá la app <strong>Google Calendar</strong> en tu celular. Todos los turnos que cargues desde cualquier dispositivo aparecerán sincronizados en tiempo real.</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  // ===================== ESTADO =====================
+  let turnos = [];
+  try { turnos = JSON.parse(localStorage.getItem('kine_turnos') || '[]'); } catch(e) { turnos = []; }
+
+  const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const DIAS  = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+  // ===================== INIT =====================
+  function init() {
+    const hoy = new Date();
+    const iso = hoy.toISOString().slice(0,10);
+    document.getElementById('fecha-hoy').textContent =
+      DIAS[hoy.getDay()] + ' ' + hoy.getDate() + ' de ' + MESES[hoy.getMonth()];
+    document.getElementById('turno-fecha').value = iso;
+    document.getElementById('filtro-fecha').value = iso;
+    document.getElementById('rec-fecha').value = iso;
+  }
+
+  // ===================== TABS =====================
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    document.getElementById('tab-' + name).classList.add('active');
+    if (name === 'agenda') renderAgenda();
+  }
+
+  // ===================== TOAST =====================
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    const i = t.querySelector('i');
+    document.getElementById('toast-msg').textContent = msg;
+    t.className = 'toast ' + (type || 'success');
+    i.className = type === 'error' ? 'ti ti-alert-circle' : 'ti ti-circle-check';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // ===================== GUARDAR =====================
+  function guardarTurno() {
+    const nombre = document.getElementById('pac-nombre').value.trim();
+    const fecha  = document.getElementById('turno-fecha').value;
+    const inicio = document.getElementById('turno-inicio').value;
+    if (!nombre) { showToast('Ingresá el nombre del paciente', 'error'); return; }
+    if (!fecha)  { showToast('Seleccioná una fecha', 'error'); return; }
+    if (!inicio) { showToast('Ingresá la hora de inicio', 'error'); return; }
+
+    const turno = {
+      id:      Date.now(),
+      nombre:  nombre,
+      tel:     document.getElementById('pac-tel').value.trim(),
+      email:   document.getElementById('pac-email').value.trim(),
+      os:      document.getElementById('pac-os').value,
+      fecha:   fecha,
+      inicio:  inicio,
+      dur:     parseInt(document.getElementById('turno-dur').value),
+      tipo:    document.getElementById('turno-tipo').value,
+      nsesion: document.getElementById('turno-nsesion').value,
+      notas:   document.getElementById('turno-notas').value.trim(),
+      estado:  'pendiente',
+      creadoEn: new Date().toISOString()
+    };
+    turnos.push(turno);
+    guardarStorage();
+    showToast('Turno guardado correctamente');
+  }
+
+  function guardarStorage() {
+    try { localStorage.setItem('kine_turnos', JSON.stringify(turnos)); } catch(e) {}
+  }
+
+  // ===================== GOOGLE CALENDAR =====================
+  function generarCalendarLink() {
+    const nombre = document.getElementById('pac-nombre').value.trim();
+    const fecha  = document.getElementById('turno-fecha').value;
+    const inicio = document.getElementById('turno-inicio').value;
+    if (!nombre || !fecha || !inicio) {
+      showToast('Completá nombre, fecha y hora', 'error'); return;
+    }
+    const tipo    = document.getElementById('turno-tipo').value;
+    const dur     = parseInt(document.getElementById('turno-dur').value);
+    const notas   = document.getElementById('turno-notas').value.trim();
+    const os      = document.getElementById('pac-os').value;
+    const nsesion = document.getElementById('turno-nsesion').value;
+    const tel     = document.getElementById('pac-tel').value.trim();
+
+    const [yy, mm, dd] = fecha.split('-').map(Number);
+    const [hh, min]    = inicio.split(':').map(Number);
+    const dtStart = new Date(yy, mm-1, dd, hh, min);
+    const dtEnd   = new Date(dtStart.getTime() + dur * 60000);
+
+    function toGCal(d) {
+      return d.toISOString().replace(/[-:]/g,'').slice(0,15) + '00Z';
+    }
+
+    const title = tipo + ' – ' + nombre + (nsesion ? ' (sesión ' + nsesion + ')' : '');
+    let details = 'Paciente: ' + nombre;
+    if (tel)     details += '\nTeléfono: ' + tel;
+    details += '\nObra social: ' + os;
+    if (notas)   details += '\n\nNotas clínicas:\n' + notas;
+
+    const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text='    + encodeURIComponent(title)
+      + '&dates='   + toGCal(dtStart) + '/' + toGCal(dtEnd)
+      + '&details=' + encodeURIComponent(details);
+
+    const cont = document.getElementById('cal-link-container');
+    cont.style.display = 'block';
+    cont.innerHTML =
+      '<div class="result-box">' +
+        '<p><i class="ti ti-check" aria-hidden="true"></i> Evento listo — hacé clic para abrirlo en Google Calendar:</p>' +
+        '<a href="' + url + '" target="_blank" rel="noopener">' +
+          '<i class="ti ti-external-link" aria-hidden="true"></i> Abrir en Google Calendar' +
+        '</a>' +
+      '</div>';
+    window.open(url, '_blank');
+  }
+
+  // ===================== LIMPIAR =====================
+  function limpiarForm() {
+    ['pac-nombre','pac-tel','pac-email','turno-nsesion','turno-notas'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('pac-os').value = 'Particular';
+    document.getElementById('turno-tipo').selectedIndex = 0;
+    document.getElementById('turno-dur').value = '60';
+    document.getElementById('turno-inicio').value = '09:00';
+    document.getElementById('cal-link-container').style.display = 'none';
+  }
+
+  // ===================== AGENDA =====================
+  function renderAgenda() {
+    const filtro = document.getElementById('filtro-fecha').value;
+    const hoy = turnos
+      .filter(t => t.fecha === filtro)
+      .sort((a,b) => a.inicio.localeCompare(b.inicio));
+
+    const conf = hoy.filter(t => t.estado === 'confirmado').length;
+    const pen  = hoy.filter(t => t.estado === 'pendiente').length;
+    document.getElementById('stat-total').textContent = hoy.length;
+    document.getElementById('stat-conf').textContent  = conf;
+    document.getElementById('stat-pen').textContent   = pen;
+
+    const lista = document.getElementById('lista-turnos');
+    if (!hoy.length) {
+      lista.innerHTML =
+        '<div class="empty"><i class="ti ti-calendar-off" aria-hidden="true"></i>No hay turnos para este día</div>';
+      return;
+    }
+
+    lista.innerHTML = hoy.map(t => {
+      const bc = t.estado === 'confirmado' ? 'badge-ok' : t.estado === 'cancelado' ? 'badge-can' : 'badge-pen';
+      const bt = t.estado === 'confirmado' ? 'Confirmado' : t.estado === 'cancelado' ? 'Cancelado' : 'Pendiente';
+      const confirmIcon = t.estado === 'confirmado' ? 'ti-x' : 'ti-check';
+      const confirmTitle = t.estado === 'confirmado' ? 'Marcar pendiente' : 'Confirmar turno';
+      return (
+        '<div class="turno-row">' +
+          '<div class="turno-time">' + t.inicio + '</div>' +
+          '<div class="turno-body">' +
+            '<div class="turno-name">' + esc(t.nombre) + '</div>' +
+            '<div class="turno-meta">' + esc(t.tipo) + ' · ' + t.dur + ' min · ' + esc(t.os) + (t.nsesion ? ' · Sesión ' + t.nsesion : '') + '</div>' +
+          '</div>' +
+          '<span class="badge ' + bc + '">' + bt + '</span>' +
+          '<div class="turno-actions">' +
+            '<button class="btn" style="padding:6px 10px;" title="' + confirmTitle + '" onclick="toggleEstado(' + t.id + ')">' +
+              '<i class="ti ' + confirmIcon + '" aria-hidden="true"></i>' +
+            '</button>' +
+            '<button class="btn btn-danger" style="padding:6px 10px;" title="Eliminar turno" onclick="eliminarTurno(' + t.id + ')">' +
+              '<i class="ti ti-trash" aria-hidden="true"></i>' +
+            '</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function irAHoy() {
+    document.getElementById('filtro-fecha').value = new Date().toISOString().slice(0,10);
+    renderAgenda();
+  }
+
+  function toggleEstado(id) {
+    const t = turnos.find(x => x.id === id);
+    if (!t) return;
+    t.estado = t.estado === 'confirmado' ? 'pendiente' : 'confirmado';
+    guardarStorage();
+    renderAgenda();
+  }
+
+  function eliminarTurno(id) {
+    if (!confirm('¿Confirmás que querés eliminar este turno?')) return;
+    turnos = turnos.filter(x => x.id !== id);
+    guardarStorage();
+    renderAgenda();
+    showToast('Turno eliminado');
+  }
+
+  // ===================== RECORDATORIO =====================
+  function generarRecordatorio() {
+    const nombre = document.getElementById('rec-nombre').value.trim();
+    const email  = document.getElementById('rec-email').value.trim();
+    const fecha  = document.getElementById('rec-fecha').value;
+    const hora   = document.getElementById('rec-hora').value;
+    const kine   = document.getElementById('rec-kine').value.trim();
+    const dir    = document.getElementById('rec-dir').value.trim();
+
+    if (!nombre || !email || !fecha || !hora) {
+      showToast('Completá nombre, email, fecha y hora', 'error'); return;
+    }
+
+    const [yy, mm, dd] = fecha.split('-').map(Number);
+    const fechaLeg = dd + ' de ' + MESES[mm-1] + ' de ' + yy;
+
+    let cuerpo = 'Hola ' + nombre + ',\n\n';
+    cuerpo += 'Te recordamos que tenés turno de kinesiología el día ' + fechaLeg + ' a las ' + hora + ' hs.';
+    if (dir) cuerpo += '\n\nDirección: ' + dir;
+    cuerpo += '\n\nPor favor confirmá tu asistencia respondiendo este email o comunicándote al consultorio.';
+    if (kine) cuerpo += '\n\nAtentamente,\n' + kine;
+    cuerpo += '\n\n---\nRecordatorio generado con Agenda Kinesiológica';
+
+    const asunto  = 'Recordatorio de turno – ' + fechaLeg + ' a las ' + hora + ' hs';
+    const mailto  = 'mailto:' + email + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+
+    const res = document.getElementById('rec-resultado');
+    res.style.display = 'block';
+    res.innerHTML =
+      '<div class="result-box">' +
+        '<p>Email pre-redactado para <strong>' + esc(email) + '</strong>. Hacé clic para abrirlo en tu cliente de correo:</p>' +
+        '<a href="' + mailto + '"><i class="ti ti-mail-forward" aria-hidden="true"></i> Abrir en Gmail / Outlook</a>' +
+      '</div>' +
+      '<div class="tip" style="margin-top:8px">' +
+        '<i class="ti ti-info-circle" aria-hidden="true"></i>' +
+        '<span>El link abre tu cliente de correo predeterminado con el mensaje ya redactado. Solo revisás y enviás.</span>' +
+      '</div>';
+    showToast('Email generado correctamente');
+  }
+
+  // ===================== UTILS =====================
+  function esc(str) {
+    if (!str) return '';
+    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  init();
+</script>
+</body>
+</html>
